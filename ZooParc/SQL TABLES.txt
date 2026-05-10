@@ -1,0 +1,50 @@
+-- SQL script for ZooParc database
+
+-- Admin Table
+CREATE TABLE IF NOT EXISTS admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+-- Insert a sample admin record
+INSERT INTO admin (username, password) VALUES ('admin1', 'hashedpassword1');
+
+-- Member Table
+CREATE TABLE IF NOT EXISTS member (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    phone VARCHAR(15)
+);
+
+-- Insert a sample member record
+INSERT INTO member (name, email, password, phone) VALUES ('John Doe', 'john@example.com', 'hashedpassword2', '1234567890');
+
+-- Programs Table
+CREATE TABLE IF NOT EXISTS programs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    date DATE NOT NULL,
+    time TIME NOT NULL
+);
+
+-- Insert sample program records
+INSERT INTO programs (name, description, date, time) VALUES
+('Educational Tour', 'Zoo tour with educational guides', '2026-02-01', '10:00:00'),
+('Volunteer Program', 'Volunteer to help with animal care', '2026-02-05', '14:00:00');
+
+-- Food Outlets Table
+CREATE TABLE IF NOT EXISTS food_outlets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    hours VARCHAR(50)
+);
+
+-- Insert sample food outlet records
+INSERT INTO food_outlets (name, description, hours) VALUES
+('Jungle Cafe', 'Fast food and snacks', '9:00 AM - 6:00 PM'),
+('Savannah Deli', 'Sandwiches and beverages', '10:00 AM - 5:00 PM');
